@@ -149,3 +149,25 @@ for filme in FILMES:
 
 # dicionario para achar um filme pelo id em O(1)
 FILMES_POR_ID = {filme["id"]: filme for filme in FILMES}
+
+
+# ============================================================
+# 2. FUNCOES AUXILIARES DE TEXTO
+# ============================================================
+
+# palavras que nao contam como "palavra importante" do titulo
+PALAVRAS_IGNORADAS = {"para", "pelo", "pela", "como", "uma", "the", "dos", "das", "com"}
+
+
+def normalizar(texto):
+    """Deixa o texto minusculo e sem acentos. Ex: 'Ação' -> 'acao'."""
+    texto = unicodedata.normalize("NFD", texto.lower())
+    return "".join(c for c in texto if unicodedata.category(c) != "Mn")
+
+
+def palavras_do_titulo(titulo):
+    """Retorna o conjunto de palavras 'importantes' do titulo (4+ letras)."""
+    limpo = ""
+    for c in normalizar(titulo):
+        limpo += c if c.isalnum() else " "
+    return {p for p in limpo.split() if len(p) >= 4 and p not in PALAVRAS_IGNORADAS}
