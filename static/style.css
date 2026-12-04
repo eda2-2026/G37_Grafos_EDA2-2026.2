@@ -134,6 +134,79 @@ h1, h2 {
     background: #ddd;
 }
 
+/* ===== Fileiras de filmes ===== */
+.fileira {
+    padding: 10px 4% 20px;
+}
+
+.fileira h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.fileira h2 small {
+    font-size: 14px;
+    color: #888;
+    font-weight: normal;
+}
+
+.cards {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 12px 4px;
+}
+
+/* ===== Card (capa do filme) ===== */
+.card {
+    flex: 0 0 auto;
+    width: 220px;
+    height: 124px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 10px;
+    border-radius: 4px;
+    background: linear-gradient(160deg, hsl(var(--cor), 55%, 40%), hsl(calc(var(--cor) + 40), 60%, 12%));
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: scale(1.08);
+    z-index: 2;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+}
+
+.card-titulo {
+    color: #fff;
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 1.2;
+    text-shadow: 0 1px 3px #000;
+}
+
+.card-info {
+    font-size: 12px;
+    color: #ddd;
+}
+
+/* card com o "porque foi recomendado" embaixo */
+.card-recomendado {
+    flex: 0 0 auto;
+    width: 220px;
+}
+
+.motivos {
+    list-style: none;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #aaa;
+}
+
+.motivos .via {
+    color: #e50914;
+}
+
 /* ===== Rodape ===== */
 .rodape {
     margin-top: 40px;
@@ -141,4 +214,29 @@ h1, h2 {
     color: #757575;
     font-size: 13px;
     border-top: 1px solid #222;
+}
+
+/* ===== Celular ===== */
+@media (max-width: 700px) {
+    .topo {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .busca {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .busca input {
+        flex: 1;
+    }
+
+    .destaque h1 {
+        font-size: 32px;
+    }
+
+    .numeros {
+        flex-wrap: wrap;
+    }
 }
