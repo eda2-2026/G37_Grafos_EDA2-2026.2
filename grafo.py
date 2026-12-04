@@ -171,3 +171,70 @@ def palavras_do_titulo(titulo):
     for c in normalizar(titulo):
         limpo += c if c.isalnum() else " "
     return {p for p in limpo.split() if len(p) >= 4 and p not in PALAVRAS_IGNORADAS}
+
+
+# ============================================================
+# 3. CONSTRUCAO DO GRAFO (LISTA DE ADJACENCIA)
+# ============================================================
+
+MIN_GENEROS_EM_COMUM = 2
+
+
+def motivos_em_comum(a, b):
+    """Lista os motivos que ligam o filme a ao filme b. Lista vazia = sem aresta."""
+    motivos = []
+
+    if a["diretor"] == b["diretor"]:
+        motivos.append("Diretor: " + a["diretor"])
+
+    for ator in a["atores"]:
+        if ator in b["atores"]:
+            motivos.append("Ator: " + ator)
+
+    generos = [g for g in a["generos"] if g in b["generos"]]
+    if len(generos) >= MIN_GENEROS_EM_COMUM:
+        motivos.append("Gêneros: " + ", ".join(generos))
+
+    palavras = palavras_do_titulo(a["titulo"]) & palavras_do_titulo(b["titulo"])
+    if palavras:
+        motivos.append("Título: " + ", ".join(sorted(palavras)))
+
+    return motivos
+
+
+def construir_grafo(filmes):
+    """
+    Monta a lista de adjacencia:
+        grafo[id_do_filme] = [(id_do_vizinho, [motivos]), ...]
+    Compara todos os pares de filmes -> O(n^2), tranquilo para 40 filmes.
+    """
+    grafo = {filme["id"]: [] for filme in filmes}
+
+    for i in range(len(filmes)):
+        for j in range(i + 1, len(filmes)):
+            a, b = filmes[i], filmes[j]
+            motivos = motivos_em_comum(a, b)
+            if motivos:
+                # grafo nao direcionado: adiciona nos dois sentidos
+                grafo[a["id"]].append((b["id"], motivos))
+                grafo[b["id"]].append((a["id"], motivos))
+
+    return grafo
+
+
+def contar_arestas(grafo):
+    # cada aresta aparece duas vezes (A->B e B->A), por isso divide por 2
+    return sum(len(vizinhos) for vizinhos in grafo.values()) // 2
+
+
+GRAFO = construir_grafo(FILMES)
+
+
+if __name__ == "__main__":
+    # teste rapido: python grafo.py
+    print("Vertices:", len(GRAFO))
+    print("Arestas:", contar_arestas(GRAFO))
+    print()
+    for id_filme, vizinhos in GRAFO.items():
+        nomes = [FILMES_POR_ID[v]["titulo"] for v, _ in vizinhos]
+        print(f'{FILMES_POR_ID[id_filme]["titulo"]} ({len(vizinhos)}): {nomes}')
