@@ -99,5 +99,39 @@ def index():
     return render_template("index.html", destaque=destaque, em_alta=em_alta, fileiras=fileiras)
 
 
+# ============================================================
+# 3. PAGINA DO FILME (RECOMENDACOES COM BFS)
+# ============================================================
+
+@app.route("/filme/<int:id_filme>")
+def filme(id_filme):
+    if id_filme not in FILMES_POR_ID:
+        abort(404)
+
+    ordem, distancia, pai = bfs(GRAFO, id_filme, NIVEL_MAXIMO_RECOMENDACAO)
+
+    # agrupa os filmes encontrados por nivel: {1: [...], 2: [...], 3: [...]}
+    niveis = {}
+    for id_vizinho in ordem:
+        nivel = distancia[id_vizinho]
+        caminho = montar_caminho(pai, id_vizinho)
+        niveis.setdefault(nivel, []).append({
+            "filme": FILMES_POR_ID[id_vizinho],
+            "motivos": caminho[-1][1],                      # motivos da ultima aresta
+            "via": [FILMES_POR_ID[i]["titulo"] for i, _ in caminho[1:-1]],  # filmes no meio
+        })
+
+    outros_filmes = sorted((f for f in FILMES if f["id"] != id_filme), key=lambda f: f["titulo"])
+
+    return render_template(
+        "filme.html",
+        filme=FILMES_POR_ID[id_filme],
+        grau=len(GRAFO[id_filme]),
+        niveis=niveis,
+        total_encontrados=len(ordem),
+        outros_filmes=outros_filmes,
+    )
+
+
 if __name__ == "__main__":
     app.run(debug=True)

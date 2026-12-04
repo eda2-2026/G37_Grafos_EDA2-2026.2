@@ -207,6 +207,32 @@ h1, h2 {
     color: #e50914;
 }
 
+/* ===== Paginas simples (busca, caminho, grafo) ===== */
+.pagina,
+.explicacao {
+    padding: 30px 4% 10px;
+}
+
+.pagina h1 {
+    margin-bottom: 10px;
+}
+
+.pagina h2 {
+    margin: 30px 0 10px;
+}
+
+.vazio {
+    padding: 20px 4%;
+    color: #888;
+}
+
+.grade {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
 /* ===== Rodape ===== */
 .rodape {
     margin-top: 40px;

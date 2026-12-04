@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ filme.titulo }} · G37FLIX{% endblock %}
+
+{% block conteudo %}
+<section class="destaque" style="--cor: {{ filme.cor }}">
+    <div class="destaque-texto">
+        <h1>{{ filme.titulo }}</h1>
+        {% if filme.original != filme.titulo %}
+            <p class="original">{{ filme.original }}</p>
+        {% endif %}
+        <p class="meta">{{ filme.ano }} · ★ {{ filme.nota }} · {{ filme.generos | join(", ") }}</p>
+        <p><strong>Direção:</strong> {{ filme.diretor }}</p>
+        <p><strong>Elenco:</strong> {{ filme.atores | join(", ") }}</p>
+        <p class="grau">Este filme tem <strong>{{ grau }}</strong> conexões diretas no grafo.</p>
+    </div>
+</section>
+
+{# Secao: recomendacoes encontradas pela BFS, agrupadas por nivel #}
+<section class="explicacao">
+    <h2>Porque você viu {{ filme.titulo }}</h2>
+    <p>
+        A BFS encontrou <strong>{{ total_encontrados }}</strong> filmes em até 3 níveis.
+        Quanto menor o nível, mais próximo do filme original.
+    </p>
+</section>
+
+{% for nivel, itens in niveis | dictsort %}
+<section class="fileira">
+    <h2>
+        Nível {{ nivel }}
+        <small>
+            {% if nivel == 1 %}— conexão direta
+            {% elif nivel == 2 %}— vizinhos dos vizinhos
+            {% else %}— mais distantes{% endif %}
+        </small>
+    </h2>
+    <div class="cards">
+        {% for item in itens %}
+        <div class="card-recomendado">
+            {% with filme = item.filme %}{% include "_card.html" %}{% endwith %}
+            <ul class="motivos">
+                {% if item.via %}
+                    <li class="via">via {{ item.via | join(" → ") }}</li>
+                {% endif %}
+                {% for motivo in item.motivos %}
+                    <li>{{ motivo }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% else %}
+<p class="vazio">Nenhum filme conectado a este. Ele é um vértice isolado no grafo.</p>
+{% endfor %}
+{% endblock %}
