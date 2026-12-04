@@ -9,9 +9,12 @@ Para rodar:
 e abrir http://127.0.0.1:5000
 """
 
+import random
 from collections import deque
 
-from grafo import GRAFO
+from flask import Flask, abort, redirect, render_template, request
+
+from grafo import FILMES, FILMES_POR_ID, GRAFO, contar_arestas, normalizar
 
 
 # ============================================================
@@ -68,3 +71,33 @@ def montar_caminho(pai, destino):
     caminho.append((atual, []))  # a origem
     caminho.reverse()
     return caminho
+
+
+# ============================================================
+# 2. FLASK - PAGINA INICIAL
+# ============================================================
+
+app = Flask(__name__)
+
+NIVEL_MAXIMO_RECOMENDACAO = 3
+
+
+@app.route("/")
+def index():
+    destaque = random.choice(FILMES)
+
+    em_alta = sorted(FILMES, key=lambda f: f["nota"], reverse=True)[:10]
+
+    # uma "fileira" para cada genero que tenha pelo menos 3 filmes
+    generos = sorted({g for f in FILMES for g in f["generos"]})
+    fileiras = []
+    for genero in generos:
+        filmes_do_genero = [f for f in FILMES if genero in f["generos"]]
+        if len(filmes_do_genero) >= 3:
+            fileiras.append((genero, filmes_do_genero))
+
+    return render_template("index.html", destaque=destaque, em_alta=em_alta, fileiras=fileiras)
+
+
+if __name__ == "__main__":
+    app.run(debug=True)

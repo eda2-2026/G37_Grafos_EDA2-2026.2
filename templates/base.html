@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}G37FLIX{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topo">
+        <a href="/" class="logo">G37FLIX</a>
+        <nav>
+            <a href="/">Início</a>
+            <a href="/grafo">Ver grafo</a>
+        </nav>
+        <form action="/buscar" method="get" class="busca">
+            <input type="text" name="q" placeholder="Título, ator ou diretor" value="{{ termo or '' }}">
+            <button type="submit">Buscar</button>
+        </form>
+    </header>
+
+    <main>
+        {% block conteudo %}{% endblock %}
+    </main>
+
+    <footer class="rodape">
+        Trabalho de Grafos · Estruturas de Dados 2 · 2026.2 — Grupo 37
+    </footer>
+</body>
+</html>
