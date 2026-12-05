@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block titulo %}Busca: {{ termo }} · G37FLIX{% endblock %}
+
+{% block conteudo %}
+<section class="pagina">
+    <h1>Resultados para "{{ termo }}"</h1>
+
+    {% if resultados %}
+        <p>{{ resultados | length }} filme(s) encontrado(s).</p>
+        <div class="grade">
+            {% for filme in resultados %}
+                {% include "_card.html" %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="vazio">Nenhum filme encontrado. Tente outro título, ator ou diretor.</p>
+    {% endif %}
+</section>
+{% endblock %}

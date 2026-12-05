@@ -1,24 +1,5 @@
-"""
-grafo.py
---------
-Monta o grafo de filmes usando LISTA DE ADJACENCIA.
-
-- Cada FILME e um VERTICE (no) do grafo.
-- Dois filmes ganham uma ARESTA quando tem algo em comum:
-    * o mesmo diretor;
-    * pelo menos um ator em comum;
-    * pelo menos 2 generos em comum;
-    * uma palavra importante do titulo em comum (ex: "Batman").
-
-O grafo e NAO DIRECIONADO: se A e parecido com B, B tambem e parecido com A.
-"""
-
 import unicodedata
 
-
-# ============================================================
-# 1. CATALOGO DE FILMES (dados tirados do IMDb, notas aproximadas)
-# ============================================================
 
 FILMES = [
     {"id": 1, "titulo": "Batman Begins", "original": "Batman Begins", "ano": 2005, "nota": 8.2,
@@ -143,45 +124,31 @@ FILMES = [
      "atores": ["Matheus Nachtergaele", "Selton Mello", "Fernanda Montenegro"]},
 ]
 
-# cor de cada "capa" (um tom de cor diferente para cada filme, ja que nao usamos imagens)
 for filme in FILMES:
     filme["cor"] = (filme["id"] * 47) % 360
 
-# dicionario para achar um filme pelo id em O(1)
 FILMES_POR_ID = {filme["id"]: filme for filme in FILMES}
 
 
-# ============================================================
-# 2. FUNCOES AUXILIARES DE TEXTO
-# ============================================================
-
-# palavras que nao contam como "palavra importante" do titulo
 PALAVRAS_IGNORADAS = {"para", "pelo", "pela", "como", "uma", "the", "dos", "das", "com"}
 
 
 def normalizar(texto):
-    """Deixa o texto minusculo e sem acentos. Ex: 'Ação' -> 'acao'."""
     texto = unicodedata.normalize("NFD", texto.lower())
     return "".join(c for c in texto if unicodedata.category(c) != "Mn")
 
 
 def palavras_do_titulo(titulo):
-    """Retorna o conjunto de palavras 'importantes' do titulo (4+ letras)."""
     limpo = ""
     for c in normalizar(titulo):
         limpo += c if c.isalnum() else " "
     return {p for p in limpo.split() if len(p) >= 4 and p not in PALAVRAS_IGNORADAS}
 
 
-# ============================================================
-# 3. CONSTRUCAO DO GRAFO (LISTA DE ADJACENCIA)
-# ============================================================
-
 MIN_GENEROS_EM_COMUM = 2
 
 
 def motivos_em_comum(a, b):
-    """Lista os motivos que ligam o filme a ao filme b. Lista vazia = sem aresta."""
     motivos = []
 
     if a["diretor"] == b["diretor"]:
@@ -203,11 +170,6 @@ def motivos_em_comum(a, b):
 
 
 def construir_grafo(filmes):
-    """
-    Monta a lista de adjacencia:
-        grafo[id_do_filme] = [(id_do_vizinho, [motivos]), ...]
-    Compara todos os pares de filmes -> O(n^2), tranquilo para 40 filmes.
-    """
     grafo = {filme["id"]: [] for filme in filmes}
 
     for i in range(len(filmes)):
@@ -215,7 +177,6 @@ def construir_grafo(filmes):
             a, b = filmes[i], filmes[j]
             motivos = motivos_em_comum(a, b)
             if motivos:
-                # grafo nao direcionado: adiciona nos dois sentidos
                 grafo[a["id"]].append((b["id"], motivos))
                 grafo[b["id"]].append((a["id"], motivos))
 
@@ -223,7 +184,6 @@ def construir_grafo(filmes):
 
 
 def contar_arestas(grafo):
-    # cada aresta aparece duas vezes (A->B e B->A), por isso divide por 2
     return sum(len(vizinhos) for vizinhos in grafo.values()) // 2
 
 
@@ -231,7 +191,6 @@ GRAFO = construir_grafo(FILMES)
 
 
 if __name__ == "__main__":
-    # teste rapido: python grafo.py
     print("Vertices:", len(GRAFO))
     print("Arestas:", contar_arestas(GRAFO))
     print()

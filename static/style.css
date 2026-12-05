@@ -1,4 +1,3 @@
-/* ===== Base ===== */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -21,7 +20,6 @@ h1, h2 {
     color: #fff;
 }
 
-/* ===== Topo (barra de navegacao) ===== */
 .topo {
     position: sticky;
     top: 0;
@@ -71,13 +69,11 @@ h1, h2 {
     cursor: pointer;
 }
 
-/* ===== Destaque (banner grande) ===== */
 .destaque {
     min-height: 420px;
     display: flex;
     align-items: flex-end;
     padding: 40px 4%;
-    /* a "imagem" e so um degrade com a cor do filme */
     background:
         linear-gradient(to top, #141414 0%, transparent 60%),
         linear-gradient(to right, rgba(0, 0, 0, 0.85) 30%, transparent 80%),
@@ -134,7 +130,6 @@ h1, h2 {
     background: #ddd;
 }
 
-/* ===== Fileiras de filmes ===== */
 .fileira {
     padding: 10px 4% 20px;
 }
@@ -157,7 +152,6 @@ h1, h2 {
     padding: 12px 4px;
 }
 
-/* ===== Card (capa do filme) ===== */
 .card {
     flex: 0 0 auto;
     width: 220px;
@@ -190,7 +184,6 @@ h1, h2 {
     color: #ddd;
 }
 
-/* card com o "porque foi recomendado" embaixo */
 .card-recomendado {
     flex: 0 0 auto;
     width: 220px;
@@ -207,7 +200,6 @@ h1, h2 {
     color: #e50914;
 }
 
-/* ===== Paginas simples (busca, caminho, grafo) ===== */
 .pagina,
 .explicacao {
     padding: 30px 4% 10px;
@@ -233,7 +225,6 @@ h1, h2 {
     margin-top: 20px;
 }
 
-/* ===== Rodape ===== */
 .rodape {
     margin-top: 40px;
     padding: 30px 4%;
@@ -242,7 +233,6 @@ h1, h2 {
     border-top: 1px solid #222;
 }
 
-/* ===== Celular ===== */
 @media (max-width: 700px) {
     .topo {
         flex-wrap: wrap;
