@@ -111,5 +111,26 @@ def buscar():
     return render_template("busca.html", termo=termo, resultados=resultados)
 
 
+@app.route("/caminho")
+def caminho():
+    origem = request.args.get("origem", type=int)
+    destino = request.args.get("destino", type=int)
+    if origem not in FILMES_POR_ID or destino not in FILMES_POR_ID:
+        abort(404)
+
+    _, distancia, pai = bfs(GRAFO, origem)
+
+    passos = None
+    if destino in distancia:
+        passos = [(FILMES_POR_ID[i], motivos) for i, motivos in montar_caminho(pai, destino)]
+
+    return render_template(
+        "caminho.html",
+        origem=FILMES_POR_ID[origem],
+        destino=FILMES_POR_ID[destino],
+        passos=passos,
+    )
+
+
 if __name__ == "__main__":
     app.run(debug=True)

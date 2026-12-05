@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block titulo %}Caminho · G37FLIX{% endblock %}
+
+{% block conteudo %}
+<section class="pagina">
+    <h1>De "{{ origem.titulo }}" até "{{ destino.titulo }}"</h1>
+
+    {% if passos %}
+        <p>
+            Menor caminho encontrado pela BFS:
+            <strong>{{ passos | length - 1 }}</strong> aresta(s).
+        </p>
+        <div class="caminho">
+            {% for filme, motivos in passos %}
+                {% if not loop.first %}
+                    <div class="seta">
+                        <span>→</span>
+                        {% for motivo in motivos %}<small>{{ motivo }}</small>{% endfor %}
+                    </div>
+                {% endif %}
+                {% include "_card.html" %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="vazio">Não existe caminho entre esses filmes: eles estão em componentes diferentes do grafo.</p>
+    {% endif %}
+
+    <p><a class="botao" href="/filme/{{ origem.id }}">← Voltar para {{ origem.titulo }}</a></p>
+</section>
+{% endblock %}
