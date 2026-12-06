@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block titulo %}Grafo · G37FLIX{% endblock %}
+
+{% block conteudo %}
+<section class="pagina">
+    <h1>O grafo por trás das recomendações</h1>
+    <p>Cada filme é um vértice. Uma aresta liga dois filmes que têm diretor, ator,
+       2+ gêneros ou uma palavra do título em comum.</p>
+
+    <div class="numeros">
+        <div><strong>{{ vertices }}</strong><span>vértices</span></div>
+        <div><strong>{{ arestas }}</strong><span>arestas</span></div>
+        <div><strong>{{ grau_medio }}</strong><span>grau médio</span></div>
+        <div><strong>{{ qtd_componentes }}</strong><span>componentes conexos</span></div>
+    </div>
+
+    <h2>Lista de adjacência</h2>
+    <table class="tabela">
+        <thead>
+            <tr><th>Filme (vértice)</th><th>Grau</th><th>Vizinhos</th></tr>
+        </thead>
+        <tbody>
+            {% for linha in linhas %}
+            <tr>
+                <td><a href="/filme/{{ linha.filme.id }}">{{ linha.filme.titulo }}</a></td>
+                <td>{{ linha.vizinhos | length }}</td>
+                <td>
+                    {% for v in linha.vizinhos %}
+                        <a class="tag" href="/filme/{{ v.id }}">{{ v.titulo }}</a>
+                    {% endfor %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

@@ -42,6 +42,18 @@ def montar_caminho(pai, destino):
     return caminho
 
 
+def componentes_conexos(grafo):
+    visitados = set()
+    componentes = []
+    for vertice in grafo:
+        if vertice not in visitados:
+            ordem, _, _ = bfs(grafo, vertice)
+            grupo = [vertice] + ordem
+            visitados.update(grupo)
+            componentes.append(grupo)
+    return componentes
+
+
 app = Flask(__name__)
 
 NIVEL_MAXIMO_RECOMENDACAO = 3
@@ -129,6 +141,27 @@ def caminho():
         origem=FILMES_POR_ID[origem],
         destino=FILMES_POR_ID[destino],
         passos=passos,
+    )
+
+
+@app.route("/grafo")
+def ver_grafo():
+    linhas = []
+    for f in FILMES:
+        vizinhos = [FILMES_POR_ID[v] for v, _ in GRAFO[f["id"]]]
+        linhas.append({"filme": f, "vizinhos": vizinhos})
+
+    vertices = len(GRAFO)
+    arestas = contar_arestas(GRAFO)
+    componentes = componentes_conexos(GRAFO)
+
+    return render_template(
+        "grafo.html",
+        linhas=linhas,
+        vertices=vertices,
+        arestas=arestas,
+        grau_medio=round(2 * arestas / vertices, 1),
+        qtd_componentes=len(componentes),
     )
 
 

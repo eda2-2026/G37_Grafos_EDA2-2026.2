@@ -265,6 +265,57 @@ h1, h2 {
     color: #e50914;
 }
 
+.numeros {
+    display: flex;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.numeros div {
+    flex: 1;
+    padding: 16px;
+    background: #222;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.numeros strong {
+    display: block;
+    font-size: 32px;
+    color: #e50914;
+}
+
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tabela th,
+.tabela td {
+    padding: 8px;
+    border-bottom: 1px solid #333;
+    text-align: left;
+    vertical-align: top;
+}
+
+.tabela th {
+    color: #fff;
+}
+
+.tag {
+    display: inline-block;
+    margin: 2px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #333;
+    font-size: 12px;
+}
+
+.tag:hover {
+    background: #e50914;
+}
+
 .rodape {
     margin-top: 40px;
     padding: 30px 4%;
