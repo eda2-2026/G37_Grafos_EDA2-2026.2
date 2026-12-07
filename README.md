@@ -5,6 +5,10 @@ Repositório dedicado ao Trabalho 4 de Estruturas de Dados 2 do 2º semestre de 
 
 Uma mini Netflix (**G37FLIX**), com 40 filmes do IMDb, que usa **busca em largura (BFS)** num grafo para recomendar filmes com atores, gêneros, diretores ou títulos parecidos.
 
+## Apresentação
+
+[![Apresentação do projeto](https://img.youtube.com/vi/pUpu2M3TNr8/maxresdefault.jpg)](https://youtu.be/pUpu2M3TNr8)
+
 ## Como o grafo é montado
 
 - **Vértice:** cada filme.
